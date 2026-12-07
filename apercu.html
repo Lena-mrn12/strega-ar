@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>La Strega — aperçu</title>
+  <script src="lib/aframe.min.js"></script>
+  <script src="reglages.js"></script>
+  <script src="strega.js"></script>
+  <style>html,body{margin:0;background:#050403}.a-enter-vr{display:none!important}
+  #info{position:fixed;bottom:12px;left:0;right:0;text-align:center;color:#8a7b60;font:italic 13px Georgia,serif;z-index:5;pointer-events:none}</style>
+</head>
+<body>
+  <a-scene vr-mode-ui="enabled:false" loading-screen="enabled:false" background="color: #070605"
+           renderer="colorManagement: true; antialias: true" fog="type: exponential; color: #070605; density: 0.25">
+    <a-assets timeout="60000"><a-asset-item id="m" src="assets/strega.glb"></a-asset-item></a-assets>
+    <a-entity light="type: ambient; color: #3a3550; intensity: 0.55"></a-entity>
+    <a-entity light="type: directional; color: #8fa3c8; intensity: 0.5" position="-1 2 -1.5"></a-entity>
+    <a-entity bougie="base: 1.2" position="0.6 0.9 1.2"><a-entity light="type: point; color: #ffb36b; intensity: 1.2; distance: 8; decay: 1.2"></a-entity></a-entity>
+    <a-entity id="pivot">
+      <a-entity id="strega" gltf-model="#m" strega-parole="actif: true" strega-souffle scale="1.4 1.4 1.4"></a-entity>
+    </a-entity>
+    <a-circle radius="1.2" rotation="-90 0 0" color="#0d0b09"></a-circle>
+    <a-entity id="cam" camera="fov: 40" position="0 1.05 2.6" look-controls="enabled: false" wasd-controls="enabled: false"></a-entity>
+  </a-scene>
+  <div id="info">glisser pour tourner autour · molette / pincer pour zoomer</div>
+  <script>
+    const strega = document.getElementById('strega'), pivot = document.getElementById('pivot'), cam = document.getElementById('cam');
+    strega.addEventListener('strega-prete', () => window.strepaDebug(strega));
+    // si ?visage : cadrage serré sur le visage
+    if (/[?&](visage|debug)/.test(location.search)) { cam.setAttribute('position', '0 1.25 0.7'); }
+    let drag = null, rot = 0, dist = null;
+    addEventListener('pointerdown', e => { if (e.target.tagName === 'CANVAS') drag = e.clientX; });
+    addEventListener('pointerup', () => drag = null);
+    addEventListener('pointermove', e => { if (drag === null) return; rot += (e.clientX - drag) * 0.5; drag = e.clientX; pivot.setAttribute('rotation', `0 ${rot} 0`); });
+    addEventListener('wheel', e => { const p = cam.object3D.position; p.z = Math.min(4, Math.max(0.35, p.z + e.deltaY * 0.002)); });
+  </script>
+</body>
+</html>
