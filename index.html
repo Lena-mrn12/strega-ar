@@ -9,19 +9,23 @@
   <script src="reglages.js"></script>
   <script src="strega.js"></script>
   <style>
+    @font-face { font-family: 'Moria'; src: url('fonts/Moria.ttf') format('truetype'); font-display: block; }
+    @font-face { font-family: 'Poppins'; font-weight: 300; src: url('fonts/poppins-latin-300-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'Poppins'; font-weight: 400; src: url('fonts/poppins-latin-400-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'Poppins'; font-weight: 500; src: url('fonts/poppins-latin-500-normal.woff2') format('woff2'); }
     html { background: #000; }
     html, body { margin: 0; height: 100%; overflow: hidden; }
     .voile { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center;
              background: radial-gradient(ellipse at 50% 60%, #1a130c 0%, #050403 70%); color: #cbb994;
-             font-family: Georgia, 'Times New Roman', serif; text-align: center; padding: 2rem; box-sizing: border-box;
+             font-family: 'Poppins', sans-serif; font-weight: 300; text-align: center; padding: 2rem; box-sizing: border-box;
              transition: opacity 1.2s ease; }
-    .voile h1 { font-weight: normal; letter-spacing: .35em; font-size: 1.4rem; margin: 0 0 1.6rem; text-transform: uppercase; }
-    .voile p { max-width: 22rem; line-height: 1.6; opacity: .75; margin: .3rem 0; font-style: italic; }
-    .voile button { margin-top: 2.2rem; background: none; border: 1px solid #6b5a3e; color: #cbb994; font: inherit;
+    .voile h1 { font-family: 'Moria', serif; font-weight: normal; letter-spacing: .04em; font-size: clamp(2rem, 11vw, 3.4rem); line-height: 1; white-space: nowrap; margin: 0 0 1.8rem; color: #efe6d4; }
+    .voile p { max-width: 22rem; line-height: 1.7; opacity: .8; margin: .3rem 0; font-size: .95rem; }
+    .voile button { margin-top: 2.2rem; background: none; border: 1px solid #6b5a3e; color: #cbb994; font: 500 .8rem 'Poppins', sans-serif;
                     letter-spacing: .25em; padding: .8rem 1.8rem; text-transform: uppercase; font-size: .8rem; }
     .voile.cache { opacity: 0; pointer-events: none; }
     #indice { position: fixed; left: 0; right: 0; bottom: 6vh; z-index: 5; text-align: center; color: #cbb994;
-              font: italic 1rem Georgia, serif; text-shadow: 0 0 8px #000; transition: opacity .8s; opacity: 0; pointer-events: none; }
+              font: 300 .95rem 'Poppins', sans-serif; text-shadow: 0 0 8px #000; transition: opacity .8s; opacity: 0; pointer-events: none; }
     /* vignettage clair-obscur par-dessus la caméra */
     #vignette { position: fixed; inset: 0; z-index: 4; pointer-events: none;
                 background: radial-gradient(ellipse at center, rgba(0,0,0,0) 35%, rgba(0,0,0,.85) 100%); }
@@ -31,12 +35,12 @@
 <body>
   <div class="voile" id="accueil">
     <h1>A Strega</h1>
-    <p>Pose la plaque devant toi.</p>
-    <p>Approche ton téléphone, et attends.</p>
+    <p>Pose la carte à plat devant toi.</p>
+    <p>Vise la rune, et attends.</p>
     <button id="entrer">Entrer</button>
   </div>
   <div id="vignette"></div>
-  <div id="indice">Cherche la plaque…</div>
+  <div id="indice">Cherche la rune…</div>
 
   <a-scene embedded vr-mode-ui="enabled: false" loading-screen="enabled: false"
            renderer="logarithmicDepthBuffer: true; colorManagement: true; physicallyCorrectLights: false"
